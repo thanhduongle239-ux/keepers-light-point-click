@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Keeper's Light — a point-and-click tale</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="stage" aria-label="The Keeper's Light: a point-and-click adventure in a lighthouse lamp room">
+  <svg id="scene" viewBox="0 0 1280 800" role="img"
+       aria-label="The lamp room of the Greyhook Lighthouse at dusk: a great brass lamp in the middle, the keeper Mira, a workbench with a brass lantern, a shelf with an oil can, a sleeping cat, and stormy sea beyond the windows">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#141b36"/>
+        <stop offset=".55" stop-color="#3c2c55"/>
+        <stop offset=".8" stop-color="#8a4f3d"/>
+        <stop offset="1" stop-color="#c97e4e"/>
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#27435e"/>
+        <stop offset="1" stop-color="#101d30"/>
+      </linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5c4a3a"/>
+        <stop offset="1" stop-color="#3e3227"/>
+      </linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6b4a2f"/>
+        <stop offset="1" stop-color="#4a2f1c"/>
+      </linearGradient>
+      <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8a6a2f"/>
+        <stop offset=".5" stop-color="#e8c268"/>
+        <stop offset="1" stop-color="#8a6a2f"/>
+      </linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#cfe8ef" stop-opacity=".85"/>
+        <stop offset=".5" stop-color="#9fc6d4" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#6d93a5" stop-opacity=".55"/>
+      </linearGradient>
+      <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ffdf8a" stop-opacity=".95"/>
+        <stop offset=".6" stop-color="#ffb84d" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#ffb84d" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="6"/>
+      </filter>
+    </defs>
+
+    <!-- back wall -->
+    <rect x="0" y="0" width="1280" height="800" fill="url(#wall)"/>
+    <g stroke="#2e241a" stroke-width="2" opacity=".5">
+      <line x1="0" y1="130" x2="1280" y2="130"/><line x1="0" y1="260" x2="1280" y2="260"/>
+      <line x1="0" y1="390" x2="1280" y2="390"/><line x1="0" y1="520" x2="1280" y2="520"/>
+      <line x1="160" y1="0" x2="160" y2="640"/><line x1="420" y1="0" x2="420" y2="640"/>
+      <line x1="860" y1="0" x2="860" y2="640"/><line x1="1120" y1="0" x2="1120" y2="640"/>
+    </g>
+
+    <!-- left arched window: dusk sky, sea, a far ship -->
+    <g id="window-left">
+      <path d="M70 90 Q170 10 270 90 L270 560 L70 560 Z" fill="url(#sky)"/>
+      <path d="M70 430 Q170 400 270 430 L270 560 L70 560 Z" fill="url(#sea)"/>
+      <path d="M95 470 Q140 455 185 470 T265 468" fill="none" stroke="#7fa8c4" stroke-width="3" opacity=".7" class="wave"/>
+      <path d="M100 510 Q150 495 200 510 T265 508" fill="none" stroke="#5d84a3" stroke-width="3" opacity=".6" class="wave wave2"/>
+      <g fill="#1a2436">
+        <rect x="150" y="452" width="34" height="8" rx="2"/>
+        <rect x="162" y="438" width="4" height="16"/>
+      </g>
+      <circle cx="164" cy="452" r="3" fill="#ffd98a" class="ship-light"/>
+      <g stroke="#cfe0ea" stroke-width="2" opacity=".5" class="rain">
+        <line x1="100" y1="120" x2="92" y2="150"/><line x1="150" y1="180" x2="142" y2="210"/>
+        <line x1="210" y1="110" x2="202" y2="140"/><line x1="240" y1="240" x2="232" y2="270"/>
+        <line x1="120" y1="300" x2="112" y2="330"/>
+      </g>
+      <path d="M70 90 Q170 10 270 90 L270 560 L70 560 Z" fill="none" stroke="#241a12" stroke-width="14"/>
+      <line x1="170" y1="20" x2="170" y2="560" stroke="#241a12" stroke-width="8"/>
+      <line x1="70" y1="300" x2="270" y2="300" stroke="#241a12" stroke-width="8"/>
+    </g>
+
+    <!-- right arched window: storm cloud and rain -->
+    <g id="window-right">
+      <path d="M1010 90 Q1110 10 1210 90 L1210 560 L1010 560 Z" fill="url(#sky)"/>
+      <path d="M1010 430 Q1110 400 1210 430 L1210 560 L1010 560 Z" fill="url(#sea)"/>
+      <path d="M1035 470 Q1080 455 1125 470 T1205 468" fill="none" stroke="#7fa8c4" stroke-width="3" opacity=".7" class="wave"/>
+      <ellipse cx="1080" cy="180" rx="90" ry="34" fill="#2a2f4a" opacity=".9"/>
+      <ellipse cx="1140" cy="150" rx="70" ry="28" fill="#232742" opacity=".9"/>
+      <g stroke="#cfe0ea" stroke-width="2" opacity=".55" class="rain">
+        <line x1="1050" y1="220" x2="1042" y2="250"/><line x1="1120" y1="260" x2="1112" y2="290"/>
+        <line x1="1180" y1="200" x2="1172" y2="230"/><line x1="1080" y1="330" x2="1072" y2="360"/>
+        <line x1="1160" y1="380" x2="1152" y2="410"/>
+      </g>
+      <path d="M1010 90 Q1110 10 1210 90 L1210 560 L1010 560 Z" fill="none" stroke="#241a12" stroke-width="14"/>
+      <line x1="1110" y1="20" x2="1110" y2="560" stroke="#241a12" stroke-width="8"/>
+      <line x1="1010" y1="300" x2="1210" y2="300" stroke="#241a12" stroke-width="8"/>
+    </g>
+
+    <!-- floor -->
+    <rect x="0" y="640" width="1280" height="160" fill="url(#floor)"/>
+    <g stroke="#33241a" stroke-width="2" opacity=".6">
+      <line x1="0" y1="690" x2="1280" y2="690"/><line x1="0" y1="745" x2="1280" y2="745"/>
+      <line x1="200" y1="640" x2="180" y2="800"/><line x1="520" y1="640" x2="540" y2="800"/>
+      <line x1="840" y1="640" x2="820" y2="800"/><line x1="1120" y1="640" x2="1140" y2="800"/>
+    </g>
+
+    <!-- rug + sleeping cat Brine -->
+    <ellipse cx="1010" cy="740" rx="190" ry="34" fill="#7a3b2e"/>
+    <ellipse cx="1010" cy="740" rx="160" ry="26" fill="#a3543f"/>
+    <ellipse cx="1010" cy="740" rx="128" ry="19" fill="#c97e4e"/>
+    <g id="cat" class="hotspot" data-hotspot="cat" tabindex="0" role="button" aria-label="Brine the cat, asleep on the rug">
+      <circle class="halo" cx="1010" cy="716" r="62" fill="#ffd98a" opacity="0"/>
+      <ellipse cx="1010" cy="718" rx="52" ry="24" fill="#3a3a44"/>
+      <circle cx="972" cy="706" r="17" fill="#3a3a44"/>
+      <path d="M960 694 L956 678 L970 688 Z M982 692 L986 676 L994 690 Z" fill="#3a3a44"/>
+      <path d="M1010 700 Q1040 690 1052 706 Q1030 716 1010 700" fill="#3a3a44"/>
+      <path d="M1052 706 Q1068 700 1072 686" fill="none" stroke="#3a3a44" stroke-width="8" stroke-linecap="round"/>
+      <path d="M962 706 Q968 710 974 706" fill="none" stroke="#c9a184" stroke-width="2"/>
+      <text class="hot-label" x="1010" y="668" text-anchor="middle">Brine the cat</text>
+    </g>
+
+    <!-- workbench with the brass lantern -->
+    <g id="bench">
+      <rect x="60" y="600" width="240" height="18" rx="4" fill="#7d5a38"/>
+      <rect x="80" y="618" width="16" height="70" fill="#5a3d24"/>
+      <rect x="264" y="618" width="16" height="70" fill="#5a3d24"/>
+      <rect x="120" y="560" width="60" height="40" rx="4" fill="#8a6a45"/>
+      <rect x="120" y="560" width="60" height="10" rx="4" fill="#a5855c"/>
+      <circle cx="252" cy="588" r="10" fill="#c9b18a"/>
+    </g>
+    <g id="lantern" class="hotspot" data-hotspot="lantern" tabindex="0" role="button" aria-label="Brass lantern on the workbench">
+      <circle class="halo" cx="212" cy="548" r="58" fill="#ffd98a" opacity="0"/>
+      <rect x="204" y="500" width="16" height="10" rx="3" fill="#3a2f22"/>
+      <path d="M196 510 Q212 492 228 510" fill="none" stroke="#3a2f22" stroke-width="5"/>
+      <rect x="192" y="510" width="40" height="56" rx="8" fill="url(#brass)"/>
+      <rect x="198" y="518" width="28" height="40" rx="5" fill="url(#glass)"/>
+      <ellipse class="lantern-flame" cx="212" cy="540" rx="6" ry="10" fill="#ffcf5e"/>
+      <rect x="190" y="566" width="44" height="8" rx="3" fill="#3a2f22"/>
+      <text class="hot-label" x="212" y="486" text-anchor="middle">Brass lantern</text>
+    </g>
+
+    <!-- shelf with the oil can -->
+    <g id="shelf">
+      <rect x="1000" y="380" width="180" height="14" rx="3" fill="#7d5a38"/>
+      <rect x="1010" y="394" width="12" height="26" fill="#5a3d24"/>
+      <rect x="1158" y="394" width="12" height="26" fill="#5a3d24"/>
+      <rect x="1020" y="330" width="34" height="50" rx="4" fill="#6d8a7a"/>
+      <rect x="1130" y="340" width="30" height="40" rx="4" fill="#7a5a8a"/>
+    </g>
+    <g id="oilcan" class="hotspot" data-hotspot="oil" tabindex="0" role="button" aria-label="Oil can on the shelf">
+      <circle class="halo" cx="1090" cy="352" r="52" fill="#ffd98a" opacity="0"/>
+      <path d="M1068 340 h44 v28 a10 10 0 0 1 -10 10 h-24 a10 10 0 0 1 -10 -10 Z" fill="#b0893c"/>
+      <rect x="1076" y="330" width="28" height="12" rx="3" fill="#8a6a2f"/>
+      <path d="M1112 344 L1132 330 L1132 344 Z" fill="#8a6a2f"/>
+      <path d="M1068 352 h44" stroke="#7a5a20" stroke-width="3"/>
+      <text x="1090" y="362" text-anchor="middle" font-size="13" fill="#f4e3c2" font-family="Georgia, serif">OIL</text>
+      <text class="hot-label" x="1090" y="316" text-anchor="middle">Oil can</text>
+    </g>
+
+    <!-- Mira, the keeper -->
+    <g id="mira" class="hotspot" data-hotspot="mira" tabindex="0" role="button" aria-label="Mira, the lighthouse keeper">
+      <circle class="halo" cx="330" cy="430" r="110" fill="#ffd98a" opacity="0"/>
+      <ellipse cx="330" cy="660" rx="70" ry="14" fill="#000" opacity=".25"/>
+      <path d="M300 640 L296 470 Q296 430 330 425 Q364 430 364 470 L360 640 Z" fill="#2e6b6b"/>
+      <path d="M296 470 Q280 520 288 570 L306 560 Q300 510 308 478 Z" fill="#2e6b6b"/>
+      <path d="M364 470 Q380 520 372 570 L354 560 Q360 510 352 478 Z" fill="#2e6b6b"/>
+      <path d="M296 470 Q330 500 364 470 L360 440 Q330 462 300 440 Z" fill="#245656"/>
+      <rect x="312" y="520" width="36" height="26" rx="4" fill="#c9a184"/>
+      <rect x="312" y="520" width="36" height="6" rx="3" fill="#8a6a45"/>
+      <circle cx="330" cy="396" r="26" fill="#e8b98d"/>
+      <path d="M304 396 Q302 358 330 356 Q358 358 356 396 Q356 376 330 372 Q304 376 304 396" fill="#7a3b22"/>
+      <path d="M304 392 Q298 420 306 436 L312 420 Q306 408 308 396 Z" fill="#7a3b22"/>
+      <path d="M356 392 Q362 420 354 436 L348 420 Q354 408 352 396 Z" fill="#7a3b22"/>
+      <circle cx="320" cy="394" r="3" fill="#241a12"/>
+      <circle cx="340" cy="394" r="3" fill="#241a12"/>
+      <path d="M322 410 Q330 415 338 410" fill="none" stroke="#8a4a2a" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M306 386 Q316 380 324 384 M336 384 Q344 380 354 386" fill="none" stroke="#7a3b22" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="348" cy="376" r="7" fill="#ffd98a" class="hairpin" opacity=".9"/>
+      <text class="hot-label" x="330" y="300" text-anchor="middle">Mira, the keeper</text>
+    </g>
+
+    <!-- the great lamp: pedestal + Fresnel lens -->
+    <g id="greatlamp" class="hotspot" data-hotspot="lamp" tabindex="0" role="button" aria-label="The great lamp, dark and waiting">
+      <circle class="halo" cx="640" cy="330" r="150" fill="#ffd98a" opacity="0"/>
+      <ellipse cx="640" cy="648" rx="120" ry="16" fill="#000" opacity=".3"/>
+      <rect x="580" y="560" width="120" height="86" rx="8" fill="#4a3a28"/>
+      <rect x="596" y="578" width="88" height="50" rx="4" fill="#5d4a33"/>
+      <rect x="560" y="540" width="160" height="24" rx="6" fill="url(#brass)"/>
+      <g id="lens">
+        <circle cx="640" cy="400" r="120" fill="url(#glass)" stroke="#8a6a2f" stroke-width="10"/>
+        <circle cx="640" cy="400" r="92" fill="none" stroke="#8a6a2f" stroke-width="5" opacity=".8"/>
+        <circle cx="640" cy="400" r="64" fill="none" stroke="#8a6a2f" stroke-width="5" opacity=".8"/>
+        <circle cx="640" cy="400" r="36" fill="none" stroke="#8a6a2f" stroke-width="5" opacity=".8"/>
+        <line x1="640" y1="280" x2="640" y2="520" stroke="#8a6a2f" stroke-width="5" opacity=".8"/>
+        <line x1="520" y1="400" x2="760" y2="400" stroke="#8a6a2f" stroke-width="5" opacity=".8"/>
+        <circle id="wick" cx="640" cy="400" r="14" fill="#5a4a3a"/>
+        <ellipse id="lamp-flame" cx="640" cy="392" rx="10" ry="16" fill="#ffcf5e" opacity="0"/>
+      </g>
+      <circle id="lamp-glow" cx="640" cy="400" r="150" fill="url(#lampGlow)" opacity="0"/>
+      <path d="M600 292 Q640 260 680 292 L672 306 Q640 284 608 306 Z" fill="url(#brass)"/>
+      <rect x="634" y="252" width="12" height="18" rx="4" fill="#8a6a2f"/>
+      <text class="hot-label" x="640" y="216" text-anchor="middle">The great lamp</text>
+    </g>
+
+    <!-- sweeping beams, hidden until the lamp is lit -->
+    <g id="beams" opacity="0">
+      <g class="beam-sweep">
+        <polygon points="640,400 60,240 60,560" fill="url(#beamGrad)"/>
+        <polygon points="640,400 1220,240 1220,560" fill="url(#beamGrad)" opacity=".7"/>
+      </g>
+    </g>
+
+    <!-- window hotspot (the sea beyond the left window) -->
+    <g id="windowspot" class="hotspot" data-hotspot="window" tabindex="0" role="button" aria-label="The stormy sea beyond the window">
+      <path d="M70 90 Q170 10 270 90 L270 470 L70 470 Z" fill="#000" fill-opacity="0" pointer-events="all"/>
+      <circle class="halo" cx="170" cy="320" r="90" fill="#ffd98a" opacity="0"/>
+      <text class="hot-label" x="170" y="120" text-anchor="middle">The stormy sea</text>
+    </g>
+
+    <!-- dust motes drifting in the lamplight -->
+    <g fill="#ffe9a8" opacity=".5">
+      <circle class="mote" cx="500" cy="300" r="3"/>
+      <circle class="mote mote2" cx="760" cy="260" r="2.5"/>
+      <circle class="mote mote3" cx="580" cy="480" r="2"/>
+      <circle class="mote mote2" cx="820" cy="430" r="3"/>
+    </g>
+  </svg>
+
+  <!-- dialogue bar -->
+  <section id="dialogue" aria-live="polite">
+    <span id="speaker">MIRA</span>
+    <p id="line">The storm is coming, and the great lamp is dark. If it stays dark tonight, the ships won't find the shore.</p>
+  </section>
+
+  <!-- inventory strip -->
+  <section id="inventory" aria-label="Inventory">
+    <span class="inv-title">PACK</span>
+    <button class="slot" id="slot-1" data-slot="lantern" aria-label="Inventory slot 1: empty">
+      <span class="slot-key">1</span><span class="slot-empty">—</span>
+    </button>
+    <button class="slot" id="slot-2" data-slot="oil" aria-label="Inventory slot 2: empty">
+      <span class="slot-key">2</span><span class="slot-empty">—</span>
+    </button>
+    <span id="inv-hint">Click an object, then click where to use it.</span>
+    <button id="mute" aria-label="Mute sounds" title="Mute (M)">♪</button>
+  </section>
+
+  <!-- title overlay -->
+  <section id="title" role="dialog" aria-label="Title screen">
+    <div class="title-card">
+      <p class="title-kicker">A POINT-AND-CLICK TALE</p>
+      <h1>The Keeper's<br>Light</h1>
+      <p class="title-sub">One lamp. One storm. One keeper who refuses<br>to let the dark win.</p>
+      <button id="begin">Begin the Watch</button>
+      <p class="title-help">Click to explore · Keys 1 / 2 select pack items · Tab + Enter work too · M mutes</p>
+    </div>
+  </section>
+
+  <!-- win overlay -->
+  <section id="win" role="dialog" aria-label="The light is lit" hidden>
+    <div class="win-card">
+      <p class="win-kicker">THE LIGHT IS LIT</p>
+      <h2>The beam sweeps<br>the dark sea.</h2>
+      <p class="win-sub">Tonight, the ships will find the shore.<br>Mira trims the wick, Brine purrs, and Greyhook stands watch.</p>
+      <p id="win-stats"></p>
+      <button id="again">Keep the Watch Again</button>
+    </div>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
