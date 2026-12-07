@@ -6,6 +6,7 @@
 export class SoundEngine {
   constructor() {
     this.context = null;
+    this.master = null; // one master gain: muting turns the tap down, never the context
     this.muted = false;
   }
 
@@ -15,6 +16,9 @@ export class SoundEngine {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       this.context = new AC();
+      this.master = this.context.createGain();
+      this.master.gain.value = this.muted ? 0 : 0.9;
+      this.master.connect(this.context.destination);
     }
     if (this.context.state === 'suspended') void this.context.resume();
     return this.context;
@@ -22,9 +26,8 @@ export class SoundEngine {
 
   setMuted(muted) {
     this.muted = muted;
-    if (this.context && this.context.state === 'running') {
-      void this.context.suspend();
-      if (!muted) void this.context.resume();
+    if (this.master && this.context) {
+      this.master.gain.setTargetAtTime(muted ? 0 : 0.9, this.context.currentTime, 0.02);
     }
   }
 
@@ -41,7 +44,7 @@ export class SoundEngine {
     gain.gain.setValueAtTime(0, t0);
     gain.gain.linearRampToValueAtTime(volume, t0 + 0.012);
     gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
-    osc.connect(gain).connect(ctx.destination);
+    osc.connect(gain).connect(this.master ?? ctx.destination);
     osc.start(t0);
     osc.stop(t0 + duration + 0.05);
   }
@@ -63,7 +66,7 @@ export class SoundEngine {
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(volume, t0);
     gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
-    src.connect(filter).connect(gain).connect(ctx.destination);
+    src.connect(filter).connect(gain).connect(this.master ?? ctx.destination);
     src.start(t0);
   }
 
